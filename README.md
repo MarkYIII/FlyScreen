@@ -8,7 +8,7 @@ Criado por **[@daniell.uaii](https://github.com)** utilizando [Deskreen](https:/
 
 ---
 
-## ✨ Recursos
+## Recursos
 
 - **Modo Quiosque (Live USB):** Sistema Linux minimalista baseado em Debian + Openbox + Chromium que inicia direto na tela do receptor, sem carregar área de trabalho pesada.
 - **App Desktop para Windows (`FlyScreen.exe`):** Versão portátil que roda em qualquer PC/notebook com Windows sem precisar instalar Python.
@@ -18,7 +18,7 @@ Criado por **[@daniell.uaii](https://github.com)** utilizando [Deskreen](https:/
 
 ---
 
-## 🚀 Como Usar
+## Como Usar
 
 ### 1. No PC Principal (Transmissor)
 1. Instale e abra o **[Deskreen](https://deskreen.com)**.
@@ -48,6 +48,6 @@ Criado por **[@daniell.uaii](https://github.com)** utilizando [Deskreen](https:/
 
 ---
 
-## 📄 Licença
+## Licença
 
 Este projeto é de código aberto. Sinta-se à vontade para testar, adaptar e contribuir!
