@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background-color: #090d16;
+    color: #f8fafc;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    padding: 20px;
+}
+
+.card {
+    background-color: #1e293b;
+    padding: 32px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.subtitulo {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+label {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+}
+
+input {
+    background-color: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: #ffffff;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    border-color: #38bdf8;
+}
+
+button {
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #0369a1;
+    transform: scale(1.04);
+}
+
+.status {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: #38bdf8;
+    min-height: 20px;
+}
+
+.title {
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #78c4eb;
+    margin-bottom: 24px;
+}
+
+.title-name,
+.title-credit {
+    grid-area: 1 / 1;
+    transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.title-credit {
+    opacity: 0;
+    transform: translateY(6px);
+    font-size: 22px;
+    white-space: nowrap;
+}
+
+.title:hover .title-name {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+.title:hover .title-credit {
+    opacity: 1;
+    transform: translateY(0);
+    color: #0284c7;
+}
+
+/* --- Barra Superior e Painel de Wi-Fi --- */
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.status-rede {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+.indicador {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.indicador.online {
+    background-color: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+.indicador.offline {
+    background-color: #ef4444;
+}
+
+.btn-secundario {
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+}
+
+.btn-secundario:hover {
+    background-color: #334155;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.modal-conteudo {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.modal-header h2 {
+    font-size: 1.2rem;
+}
+
+.btn-fechar {
+    background: transparent;
+    padding: 4px 8px;
+    color: #94a3b8;
+}
+
+.lista-redes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.item-rede {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.item-rede:hover {
+    border-color: #38bdf8;
+}
+
+.sinal-texto {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.rede-selecionada {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #38bdf8;
+}
+
+.acoes-wifi {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}

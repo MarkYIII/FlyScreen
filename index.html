@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyScreen</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-left">
+            <button type="button" id="btn-idioma" class="btn-secundario btn-idioma">🌐 PT</button>
+            <div class="status-rede">
+                <span id="bolinha-rede" class="indicador offline"></span>
+                <span id="texto-rede">Verificando rede...</span>
+            </div>
+        </div>
+        <div class="top-actions">
+            <button type="button" id="btn-girar-tela" class="btn-secundario">↻ Girar Tela</button>
+            <button type="button" id="btn-abrir-wifi" class="btn-secundario">Configurar Wi-Fi</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h1 class="title">
+                <span class="title-name">FlyScreen</span>
+                <span class="title-credit">By @daniell.uaii</span>
+            </h1>
+            <p id="texto-subtitulo" class="subtitulo">Digite apenas o IP exibido no Deskreen do PC principal</p>
+
+            <form id="form-conexao">
+                <label id="label-ip" for="url-deskreen">IP do Computador Principal</label>
+                <input 
+                    type="text" 
+                    id="url-deskreen" 
+                    placeholder="Ex: 192.168.0.15 (porta :3131 automática)" 
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="btn-conectar">Conectar Monitor</button>
+            </form>
+
+            <p id="mensagem-status" class="status"></p>
+        </div>
+    </main>
+
+    <div id="modal-wifi" class="modal oculto">
+        <div class="modal-conteudo">
+            <div class="modal-header">
+                <h2 id="titulo-modal-wifi">Redes Wi-Fi Disponíveis</h2>
+                <button type="button" id="btn-fechar-wifi" class="btn-fechar">✕</button>
+            </div>
+
+            <div id="lista-redes" class="lista-redes">
+                <p>Buscando redes...</p>
+            </div>
+
+            <form id="form-wifi" class="form-wifi oculto">
+                <p id="rede-selecionada-titulo" class="rede-selecionada"></p>
+                <input type="password" id="senha-wifi" placeholder="Digite a senha do Wi-Fi">
+                <div class="acoes-wifi">
+                    <button type="button" id="btn-cancelar-senha" class="btn-secundario">Voltar</button>
+                    <button type="submit" id="btn-confirmar-wifi">Conectar</button>
+                </div>
+            </form>
+
+            <p id="wifi-feedback" class="status"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
