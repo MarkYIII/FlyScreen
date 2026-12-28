@@ -102,14 +102,30 @@ btnIdioma.addEventListener('click', () => {
     aplicarIdioma(idiomaAtual === 'pt' ? 'en' : 'pt');
 });
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
     aplicarIdioma(idiomaAtual);
 
-    const ultimoEndereco = localStorage.getItem('deskreen_url');
-    if (ultimoEndereco) {
-        inputUrl.value = ultimoEndereco;
-        statusTexto.textContent = textos[idiomaAtual].ultimoCarregado;
+    try {
+        const respConfig = await fetch('/api/config');
+        const configSalva = await respConfig.json();
+        if (configSalva.deskreen_url) {
+            inputUrl.value = configSalva.deskreen_url;
+            statusTexto.textContent = textos[idiomaAtual].ultimoCarregado;
+        } else {
+            const ultimoEndereco = localStorage.getItem('deskreen_url');
+            if (ultimoEndereco) {
+                inputUrl.value = ultimoEndereco;
+                statusTexto.textContent = textos[idiomaAtual].ultimoCarregado;
+            }
+        }
+    } catch {
+        const ultimoEndereco = localStorage.getItem('deskreen_url');
+        if (ultimoEndereco) {
+            inputUrl.value = ultimoEndereco;
+            statusTexto.textContent = textos[idiomaAtual].ultimoCarregado;
+        }
     }
+
     verificarStatusRede();
 });
 
@@ -129,7 +145,7 @@ function formatarEnderecoDeskreen(entrada) {
     return 'http://' + semProtocolo;
 }
 
-form.addEventListener('submit', (evento) => {
+form.addEventListener('submit', async (evento) => {
     evento.preventDefault();
 
     const enderecoFinal = formatarEnderecoDeskreen(inputUrl.value);
@@ -137,6 +153,14 @@ form.addEventListener('submit', (evento) => {
 
     localStorage.setItem('deskreen_url', enderecoFinal);
     statusTexto.textContent = textos[idiomaAtual].conectandoEm(enderecoFinal);
+
+    try {
+        await fetch('/api/config/ip', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: enderecoFinal })
+        });
+    } catch {}
 
     window.location.href = enderecoFinal;
 });
