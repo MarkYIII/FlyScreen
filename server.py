@@ -17,25 +17,68 @@ NOMES_ROTACAO = {
 }
 indice_rotacao = 0
 
+def obter_caminho_config():
+    # Procura uma pasta gravável (pendrive ou disco local) para salvar as configurações
+    caminhos_possiveis = ['/run/live/medium', '/lib/live/mount/medium']
+    
+    # Adiciona qualquer pendrive ou partição montada em /media ou /mnt
+    for base in ['/media', '/mnt']:
+        if os.path.isdir(base):
+            for item in os.listdir(base):
+                caminhos_possiveis.append(os.path.join(base, item))
+
+    for pasta in caminhos_possiveis:
+        if os.path.isdir(pasta) and os.access(pasta, os.W_OK):
+            return os.path.join(pasta, 'flyscreen_config.json')
+
+    # Fallback: salva na pasta local do script (útil no Windows ou disco instalado)
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'flyscreen_config.json')
+
+def ler_config():
+    caminho = obter_caminho_config()
+    if os.path.exists(caminho):
+        try:
+            with open(caminho, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {}
+
+def salvar_config(novos_dados):
+    caminho = obter_caminho_config()
+    dados = ler_config()
+    dados.update(novos_dados)
+    try:
+        with open(caminho, 'w', encoding='utf-8') as f:
+            json.dump(dados, f, indent=2)
+    except Exception:
+        pass
+
 class KioskHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/api/wifi/status':
             self.responder_json(self.checar_status())
         elif self.path == '/api/wifi/scan':
             self.responder_json(self.escanear_redes())
+        elif self.path == '/api/config':
+            self.responder_json(ler_config())
         else:
             super().do_GET()
 
     def do_POST(self):
-        if self.path == '/api/wifi/connect':
-            tamanho = int(self.headers['Content-Length'])
-            corpo = self.rfile.read(tamanho)
-            dados = json.loads(corpo)
+        tamanho = int(self.headers.get('Content-Length', 0))
+        corpo = self.rfile.read(tamanho) if tamanho > 0 else b'{}'
+        dados = json.loads(corpo)
 
+        if self.path == '/api/wifi/connect':
             ssid = dados.get('ssid', '')
             senha = dados.get('password', '')
             resultado = self.conectar_wifi(ssid, senha)
             self.responder_json(resultado)
+
+        elif self.path == '/api/config/ip':
+            salvar_config({'deskreen_url': dados.get('url', '')})
+            self.responder_json({'sucesso': True})
 
         elif self.path == '/api/screen/rotate':
             resultado = self.girar_tela()
@@ -144,6 +187,8 @@ class KioskHandler(SimpleHTTPRequestHandler):
             if senha:
                 comando.extend(['password', senha])
             subprocess.check_output(comando, stderr=subprocess.STDOUT, text=True)
+            # Salva o Wi-Fi no arquivo de configuração para reconectar no próximo boot
+            salvar_config({'wifi_ssid': ssid, 'wifi_password': senha})
             return {'sucesso': True, 'mensagem': f'Conectado a {ssid}!'}
         except subprocess.CalledProcessError:
             return {'sucesso': False, 'mensagem': 'Senha incorreta ou falha na conexão.'}
@@ -162,7 +207,26 @@ class KioskHandler(SimpleHTTPRequestHandler):
                 'mensagem': 'No Windows, conecte primeiro pelo menu do sistema se for uma rede nova.'
             }
 
+def reconectar_wifi_salvo():
+    # Ao iniciar o sistema, tenta conectar no último Wi-Fi salvo no arquivo JSON
+    config = ler_config()
+    ssid = config.get('wifi_ssid')
+    senha = config.get('wifi_password')
+    if ssid:
+        try:
+            comando = ['nmcli', 'dev', 'wifi', 'connect', ssid]
+            if senha:
+                comando.extend(['password', senha])
+            subprocess.run(comando, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            pass
+
 if __name__ == '__main__':
+    # Se rodar com o argumento --autoconnect no boot, apenas reconecta o Wi-Fi e sai
+    if '--autoconnect' in sys.argv:
+        reconectar_wifi_salvo()
+        sys.exit(0)
+
     servidor = HTTPServer(('127.0.0.1', 8080), KioskHandler)
     print('FlyScreen server rodando em http://127.0.0.1:8080')
     servidor.serve_forever()
